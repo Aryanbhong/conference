@@ -1,7 +1,3 @@
-/**
- * speakers.js – Speaker data.
- * Replace photo with actual image paths under /src/assets/speakers/.
- */
 
 export const speakerCategories = [
   {

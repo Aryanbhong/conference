@@ -1,6 +1,3 @@
-/**
- * Stepper.jsx – Horizontal (desktop) / vertical (mobile) step indicator.
- */
 
 import PropTypes from 'prop-types';
 import { Check } from 'lucide-react';

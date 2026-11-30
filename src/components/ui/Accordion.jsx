@@ -1,6 +1,3 @@
-/**
- * Accordion.jsx – Accessible single/multi accordion component.
- */
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';

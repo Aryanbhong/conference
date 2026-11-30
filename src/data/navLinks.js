@@ -1,7 +1,3 @@
-/**
- * navLinks.js – Navigation links for the main navbar.
- * href values are section IDs (smooth-scroll) or external URLs.
- */
 
 export const navLinks = [
   { id: 'about',           label: 'About' },

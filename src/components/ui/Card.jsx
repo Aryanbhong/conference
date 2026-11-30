@@ -1,7 +1,4 @@
-/**
- * Card.jsx – Generic white card with soft shadow.
- * Variants: 'default' | 'flat' | 'bordered'
- */
+
 
 import PropTypes from 'prop-types';
 

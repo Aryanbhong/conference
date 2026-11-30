@@ -1,6 +1,3 @@
-/**
- * Home.jsx – Single-page home, composing all sections in order.
- */
 
 import { Hero } from '../components/sections/Hero';
 import { QuickInfoBar } from '../components/sections/QuickInfoBar';
@@ -8,7 +5,7 @@ import { About } from '../components/sections/About';
 import { PublicationOpportunities } from '../components/sections/PublicationOpportunities';
 import { Pillars } from '../components/sections/Pillars';
 import { SubmissionProcess } from '../components/sections/SubmissionProcess';
-import { Objectives } from '../components/sections/Objectives';
+// import { Objectives } from '../components/sections/Objectives';
 import { CallForPapers } from '../components/sections/CallForPapers';
 import { Awards } from '../components/sections/Awards';
 import { Speakers } from '../components/sections/Speakers';
@@ -27,14 +24,15 @@ export function Home() {
       <Hero />
       <QuickInfoBar />
       <ConferencePeople />
+       <Speakers />
       <PublicationOpportunities />
       <About />
       <Pillars />
-      <Objectives />
+      {/* <Objectives /> */}
       <SubmissionProcess />
       <CallForPapers />
       <Awards />
-      <Speakers />
+      <PublicationOpportunities/>
       <Publications />
       <ImportantDates />
       <Guidelines />

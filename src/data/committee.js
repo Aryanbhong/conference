@@ -1,7 +1,3 @@
-/**
- * committee.js – Organising and technical programme committee.
- * Source: ic-nbits.in
- */
 
 export const organisingCommittee = {
   patron: [

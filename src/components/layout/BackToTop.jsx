@@ -1,6 +1,3 @@
-/**
- * BackToTop.jsx – Floating "back to top" button that appears after scrolling.
- */
 
 import { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';

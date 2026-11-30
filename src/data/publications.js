@@ -1,7 +1,3 @@
-/**
- * publications.js – Journal and proceedings publication partners.
- * Source: ic-nbits.in
- */
 
 export const journalPublications = [
   {

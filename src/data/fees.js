@@ -1,7 +1,3 @@
-/**
- * fees.js – Registration fee categories.
- * Amounts in Indian Rupees (₹). Add 18% GST where applicable.
- */
 
 export const feeCategories = [
   {
