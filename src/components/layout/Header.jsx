@@ -116,7 +116,7 @@ export function Header() {
         {/* Right: Dates + Host */}
         <div className="hidden shrink-0 items-center gap-2 sm:flex">
           <span className="rounded-full border border-[#E5A82B]/30 bg-cream px-2.5 py-0.5 text-[9px] font-semibold text-navy sm:text-[10px]">
-            19th & 20th March 2027
+            2nd & 3rd April 2027
           </span>
 
           <span className="hidden text-[10px] font-medium text-[var(--color-text-muted)] lg:inline">

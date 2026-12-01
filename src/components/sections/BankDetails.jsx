@@ -154,7 +154,7 @@ export function BankDetails() {
                 onClick={() => navigate('/upload-payment-proof')}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1F3589] px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#101D4B] hover:gap-3 sm:text-xs"
               >
-                <span>Submit Proof of Payment</span>
+                <span>Proceed to Payment</span>
                 <ArrowRight size={13} />
               </button>
             </div>

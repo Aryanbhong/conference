@@ -732,7 +732,7 @@ export function Speakers() {
                   className="mb-2 text-[9px] font-bold uppercase tracking-[0.3em]"
                   style={{ color: "#B8860B" }}
                 >
-                  IC-NBITS 2027
+                  IC-BD 2027
                 </span>
 
                 <h2

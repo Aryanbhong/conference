@@ -2,11 +2,11 @@
 
 export const conference = {
   
-  acronym: 'IC-NBITS 2027',
+  acronym: 'IC-BD 2027',
   fullName:
-    'International Research Conference on Nation-Building through Innovation, Technology and Sustainability',
+  'International Conference on Beyond Digital: Building Adaptive, Intelligent and Sustainable Organizations',
   year: 2027,
-  edition: '2nd',
+  edition: '3rd',
 
 
   organiser: {
@@ -19,20 +19,20 @@ export const conference = {
 
   
   mode: 'Hybrid',
-  dates: '[DATES TBA]',
+  dates: '2nd & 3rd April 2027',
   venue: 'SIESCOMS, Nerul',
   city: 'Navi Mumbai',
 
   
-  submissionPortalUrl: 'https://ic-nbits.in/submit',
-  brochureUrl: '/brochure.pdf',
-  registrationUrl: 'https://ic-nbits.in/register',
-  existingSiteUrl: 'https://ic-nbits.in/',
+  // submissionPortalUrl: 'https://ic-nbits.in/submit',
+  // brochureUrl: '/brochure.pdf',
+  // registrationUrl: 'https://ic-nbits.in/register',
+  // existingSiteUrl: 'https://ic-nbits.in/',
 
   
   contact: {
     emails: [
-      'icnbits2027@siescoms.edu',
+      'icbd2027@siescoms.edu',
       'conference@siescoms.edu',
     ],
     phones: ['+91-22-2770 2874', '+91-22-2770 2875'],
@@ -42,19 +42,19 @@ export const conference = {
 
   
   social: {
-    twitter: 'https://twitter.com/icnbits',
-    instagram: 'https://instagram.com/icnbits',
-    linkedin: 'https://linkedin.com/company/icnbits',
+    twitter: 'https://twitter.com/icbd',
+    instagram: 'https://instagram.com/icbd',
+    linkedin: 'https://linkedin.com/company/icbd',
   },
 
   
   seo: {
-    title: 'IC-NBITS 2027 | International Research Conference | SIESCOMS',
+    title: 'IC-BD 2027 | International Research Conference | SIESCOMS',
     description:
-      'IC-NBITS 2027 – International Research Conference on Nation-Building through Innovation, Technology and Sustainability, organised by SIESCOMS, Nerul, Navi Mumbai. Hybrid mode. Scopus / ABDC indexed journal publications.',
+      'IC-BD 2027 –"Beyond Digital: Building Adaptive, Intelligent and Sustainable Organizations", organised by SIESCOMS, Nerul, Navi Mumbai. Hybrid mode. Scopus / ABDC indexed journal publications.',
     ogImage: '/og-image.jpg',
     keywords:
-      'IC-NBITS, SIESCOMS, research conference, Scopus, ABDC, management conference, Navi Mumbai, 2027',
+      'IC-BD, SIESCOMS, research conference, Scopus, ABDC, management conference, Navi Mumbai, 2027',
   },
 };
 

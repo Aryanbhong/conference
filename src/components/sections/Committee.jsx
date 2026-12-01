@@ -527,7 +527,7 @@ export function Committee() {
         {allLeadership.length > 0 && (
           <CommitteeGroup
             title="Leadership"
-            subtitle="Guiding the vision and strategic direction of IC-NBITS"
+            subtitle="Guiding the vision and strategic direction of IC-BD"
             icon={Crown}
           >
             <div
@@ -609,7 +609,7 @@ export function Committee() {
             tracking-[0.25em] text-[#B8860B]/70"
         >
           <div className="h-px w-12 bg-[#E5A82B]/50" />
-          IC-NBITS 2027
+          IC-BD 2027
           <div className="h-px w-12 bg-[#E5A82B]/50" />
         </div>
       </div>

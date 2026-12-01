@@ -38,7 +38,7 @@ export const journalPublications = [
 ];
 
 export const proceedings = {
-  title: 'IC-NBITS 2027 Conference Proceedings',
+  title: 'IC-BD 2027 Conference Proceedings',
   isbn: 'ISBN: [To be assigned]',
   publisher: 'SIESCOMS',
   indexed: ['Google Scholar', 'ResearchGate'],

@@ -364,7 +364,7 @@ const stats = [
     id: "date",
     Icon: Calendar,
     label: "DATE",
-    value: "19th & 20th March 2027",
+    value: " 2nd & 3rd April 2027",
   },
   {
     id: "mode",
@@ -384,7 +384,7 @@ const stats = [
     id: "tracks",
     Icon: LayoutGrid,
     label: "TRACKS",
-    value: "5 tracks · 41 topics",
+    value: "6 tracks · 30+ topics",
   },
 ];
 

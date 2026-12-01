@@ -829,161 +829,235 @@
 
 
 
-import { motion } from "motion/react";
-import { BookOpen } from "lucide-react";
+// import { motion } from "motion/react";
+// import { BookOpen } from "lucide-react";
+
+// export function PublicationOpportunities() {
+//   return (
+//     <section
+//       id="publication-opportunities"
+//       aria-labelledby="publication-opportunities-heading"
+//       className="relative isolate overflow-hidden px-4 py-14 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-10 xl:px-12"
+//       style={{
+//         background:
+//           "radial-gradient(circle at 50% 0%, #FEF7E6 0%, #FFFFFF 50%, #F8F5EC 100%)",
+//       }}
+//     >
+//       {/* Background Ambient Lighting */}
+//       <div
+//         className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full blur-[120px] opacity-60"
+//         style={{ background: "rgba(31,53,137,0.08)" }}
+//       />
+
+//       <div
+//         className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full blur-[120px] opacity-60"
+//         style={{ background: "rgba(229,168,43,0.15)" }}
+//       />
+
+//       {/* Top Metallic Divider */}
+//       <motion.div
+//         initial={{ scaleX: 0, opacity: 0 }}
+//         whileInView={{ scaleX: 1, opacity: 1 }}
+//         viewport={{ once: true }}
+//         transition={{ duration: 1 }}
+//         className="absolute left-1/2 top-0 h-[2px] w-2/3 -translate-x-1/2"
+//         style={{
+//           background:
+//             "linear-gradient(90deg, transparent, #E5A82B, #1F3589, #E5A82B, transparent)",
+//           boxShadow: "0 0 15px rgba(229,168,43,0.4)",
+//         }}
+//       />
+
+//       {/* Main Container */}
+//       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-10 lg:gap-12">
+
+//         {/* Section Heading */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 20 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.6 }}
+//           className="relative flex flex-col items-center text-center"
+//         >
+//           <h2
+//             id="publication-opportunities-heading"
+//             className="font-serif text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+//             style={{
+//               color: "#1F3589",
+//               fontFamily: "var(--font-serif)",
+//             }}
+//           >
+//             Publication Opportunities
+//           </h2>
+
+//           <motion.div
+//             initial={{ width: 0 }}
+//             whileInView={{ width: 100 }}
+//             viewport={{ once: true }}
+//             transition={{ delay: 0.3, duration: 0.7 }}
+//             className="mt-4 h-[3px] rounded-full"
+//             style={{
+//               background: "linear-gradient(90deg, #1F3589, #E5A82B)",
+//               boxShadow: "0 0 12px rgba(229,168,43,0.4)",
+//             }}
+//           />
+//         </motion.div>
+
+//         {/* Publication Information */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 25 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true, amount: 0.2 }}
+//           transition={{ duration: 0.6 }}
+//           whileHover={{ y: -4 }}
+//           className="group relative w-full max-w-4xl overflow-hidden rounded-3xl border p-6 sm:p-8 lg:p-10"
+//           style={{
+//             background:
+//               "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(254,247,230,0.8))",
+//             borderColor: "rgba(229,168,43,0.3)",
+//             boxShadow: "0 20px 50px -15px rgba(31,53,137,0.08)",
+//             backdropFilter: "blur(20px)",
+//           }}
+//         >
+//           {/* Highlight Bar */}
+//           <div
+//             className="absolute inset-y-0 left-0 w-1.5"
+//             style={{
+//               background:
+//                 "linear-gradient(180deg, #1F3589, #E5A82B 50%, #1F3589)",
+//               boxShadow: "0 0 12px rgba(229,168,43,0.4)",
+//             }}
+//           />
+
+//           <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:gap-6 sm:text-left">
+
+//             {/* Icon */}
+//             <div
+//               className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
+//               style={{
+//                 background:
+//                   "linear-gradient(135deg, #1F3589, #101D4B)",
+//                 color: "#E5A82B",
+//                 boxShadow: "0 8px 20px rgba(31,53,137,0.2)",
+//               }}
+//             >
+//               <BookOpen size={27} />
+//             </div>
+
+//             {/* Content */}
+//             <div className="flex-1">
+//               <h3
+//                 className="font-serif text-xl font-bold sm:text-2xl"
+//                 style={{
+//                   color: "#1F3589",
+//                   fontFamily: "var(--font-serif)",
+//                 }}
+//               >
+//                 Research Publication
+//               </h3>
+
+//               <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
+//                 The conference welcomes original research papers aligned
+//                 with its theme. Publication opportunities and relevant
+//                 submission details will be communicated to authors
+//                 separately.
+//               </p>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* Bottom Glowing Line */}
+//         <motion.div
+//           animate={{
+//             opacity: [0.3, 0.8, 0.3],
+//             scaleX: [0.7, 1, 0.7],
+//           }}
+//           transition={{
+//             duration: 5,
+//             repeat: Infinity,
+//             ease: "easeInOut",
+//           }}
+//           className="h-[2px] w-1/3 rounded-full"
+//           style={{
+//             background:
+//               "linear-gradient(90deg, transparent, #E5A82B, #1F3589, transparent)",
+//             boxShadow: "0 0 15px rgba(229,168,43,0.3)",
+//           }}
+//         />
+//       </div>
+//     </section>
+//   );
+// }
+
+// export default PublicationOpportunities;
+
+
+
+
+import { BookOpen } from 'lucide-react';
 
 export function PublicationOpportunities() {
   return (
     <section
       id="publication-opportunities"
       aria-labelledby="publication-opportunities-heading"
-      className="relative isolate overflow-hidden px-4 py-14 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-10 xl:px-12"
-      style={{
-        background:
-          "radial-gradient(circle at 50% 0%, #FEF7E6 0%, #FFFFFF 50%, #F8F5EC 100%)",
-      }}
+      className="px-4 py-10 sm:px-6 sm:py-12 md:px-8 lg:px-10"
+      style={{ background: '#FFFCF7' }}
     >
-      {/* Background Ambient Lighting */}
-      <div
-        className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full blur-[120px] opacity-60"
-        style={{ background: "rgba(31,53,137,0.08)" }}
-      />
+      <div className="mx-auto w-full max-w-5xl">
 
-      <div
-        className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full blur-[120px] opacity-60"
-        style={{ background: "rgba(229,168,43,0.15)" }}
-      />
-
-      {/* Top Metallic Divider */}
-      <motion.div
-        initial={{ scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1 }}
-        className="absolute left-1/2 top-0 h-[2px] w-2/3 -translate-x-1/2"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #E5A82B, #1F3589, #E5A82B, transparent)",
-          boxShadow: "0 0 15px rgba(229,168,43,0.4)",
-        }}
-      />
-
-      {/* Main Container */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-10 lg:gap-12">
-
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative flex flex-col items-center text-center"
+        {/* Heading */}
+        <h2
+          id="publication-opportunities-heading"
+          className="text-center font-serif text-2xl font-bold
+            tracking-tight text-[#1F3589]
+            sm:text-3xl lg:text-4xl"
+          style={{ fontFamily: 'var(--font-serif)' }}
         >
-          <h2
-            id="publication-opportunities-heading"
-            className="font-serif text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
-            style={{
-              color: "#1F3589",
-              fontFamily: "var(--font-serif)",
-            }}
-          >
-            Publication Opportunities
-          </h2>
+          Publication Opportunities
+        </h2>
 
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: 100 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.7 }}
-            className="mt-4 h-[3px] rounded-full"
-            style={{
-              background: "linear-gradient(90deg, #1F3589, #E5A82B)",
-              boxShadow: "0 0 12px rgba(229,168,43,0.4)",
-            }}
-          />
-        </motion.div>
+        <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#E5A82B]" />
 
-        {/* Publication Information */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          whileHover={{ y: -4 }}
-          className="group relative w-full max-w-4xl overflow-hidden rounded-3xl border p-6 sm:p-8 lg:p-10"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(254,247,230,0.8))",
-            borderColor: "rgba(229,168,43,0.3)",
-            boxShadow: "0 20px 50px -15px rgba(31,53,137,0.08)",
-            backdropFilter: "blur(20px)",
-          }}
+        {/* Publication Card */}
+        <div
+          className="mt-7 flex flex-col gap-4 rounded-2xl
+            border border-[#1F3589]/10 bg-white p-5
+            shadow-[0_8px_30px_rgba(31,53,137,0.06)]
+            sm:flex-row sm:items-start sm:gap-5 sm:p-7"
         >
-          {/* Highlight Bar */}
+          {/* Icon */}
           <div
-            className="absolute inset-y-0 left-0 w-1.5"
-            style={{
-              background:
-                "linear-gradient(180deg, #1F3589, #E5A82B 50%, #1F3589)",
-              boxShadow: "0 0 12px rgba(229,168,43,0.4)",
-            }}
-          />
-
-          <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:gap-6 sm:text-left">
-
-            {/* Icon */}
-            <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
-              style={{
-                background:
-                  "linear-gradient(135deg, #1F3589, #101D4B)",
-                color: "#E5A82B",
-                boxShadow: "0 8px 20px rgba(31,53,137,0.2)",
-              }}
-            >
-              <BookOpen size={27} />
-            </div>
-
-            {/* Content */}
-            <div className="flex-1">
-              <h3
-                className="font-serif text-xl font-bold sm:text-2xl"
-                style={{
-                  color: "#1F3589",
-                  fontFamily: "var(--font-serif)",
-                }}
-              >
-                Research Publication
-              </h3>
-
-              <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                The conference welcomes original research papers aligned
-                with its theme. Publication opportunities and relevant
-                submission details will be communicated to authors
-                separately.
-              </p>
-            </div>
+            className="flex h-12 w-12 shrink-0 items-center
+              justify-center rounded-xl bg-[#1F3589]
+              text-[#E5A82B]"
+          >
+            <BookOpen size={24} aria-hidden="true" />
           </div>
-        </motion.div>
 
-        {/* Bottom Glowing Line */}
-        <motion.div
-          animate={{
-            opacity: [0.3, 0.8, 0.3],
-            scaleX: [0.7, 1, 0.7],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="h-[2px] w-1/3 rounded-full"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, #E5A82B, #1F3589, transparent)",
-            boxShadow: "0 0 15px rgba(229,168,43,0.3)",
-          }}
-        />
+          {/* Content */}
+          <div className="min-w-0 flex-1">
+            <p className="text-sm leading-7 text-slate-600 sm:text-base">
+              Selected high-quality papers presented at the conference will
+              be considered for publication in reputed peer-reviewed journals
+              indexed in <strong className="font-semibold text-[#1F3589]">
+                Scopus, ABDC, Web of Science (WoS)
+              </strong>, and other recognized indexing databases, subject to
+              the scope, editorial policies, and peer-review requirements of
+              the respective journals. Authors may be required to pay an
+              <strong className="font-semibold text-[#1F3589]">
+                {' '}Article Processing Charge (APC)
+              </strong>, wherever applicable, as per the journal's publication
+              policy. In addition, the Conference Proceedings and Conference
+              Compendium containing abstracts and/or extended abstracts of
+              accepted papers will be published with an
+              <strong className="font-semibold text-[#1F3589]">
+                {' '}ISBN
+              </strong> and made available to participants and stakeholders.
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
   );

@@ -83,13 +83,13 @@ export const importantDates = [
   {
     id: 6,
     event: 'Pre-Conference Workshop',
-    date: '[Date TBA]',
+    date: '2nd April 2027',
     status: 'upcoming',
   },
   {
     id: 7,
     event: 'Conference Date',
-    date: '19th – 20th March 2027',
+    date: '3rd April 2027',
     status: 'upcoming',
   },
 ];

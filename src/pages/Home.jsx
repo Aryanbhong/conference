@@ -24,8 +24,7 @@ export function Home() {
       <Hero />
       <QuickInfoBar />
       <ConferencePeople />
-       <Speakers />
-      <PublicationOpportunities />
+       {/* <Speakers /> */}
       <About />
       <Pillars />
       {/* <Objectives /> */}
@@ -33,7 +32,7 @@ export function Home() {
       <CallForPapers />
       <Awards />
       <PublicationOpportunities/>
-      <Publications />
+      {/* <Publications /> */}
       <ImportantDates />
       <Guidelines />
       <Committee />
