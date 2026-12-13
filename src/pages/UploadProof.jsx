@@ -1,532 +1,4 @@
 
-// import { useState, useRef } from 'react';
-// import { useNavigate } from 'react-router-dom';
-// import {
-//   Upload,
-//   CheckCircle2,
-//   FileText,
-//   AlertCircle,
-//   ArrowLeft,
-//   ShieldCheck,
-//   X,
-//   Copy,
-//   Check,
-// } from 'lucide-react';
-// import { SectionHeading } from '../components/ui/SectionHeading';
-
-// const bankInfo = {
-//   accountNo: '520101005664868',
-//   ifscCode: 'UBIN0905721',
-// };
-
-// export function UploadPaymentProof() {
-//   const navigate = useNavigate();
-//   const fileInputRef = useRef(null);
-
-//   const [formData, setFormData] = useState({
-//     fullName: '',
-//     email: '',
-//     phone: '',
-//     category: 'Author (Academic)',
-//     utrNumber: '',
-//     paymentDate: '',
-//     amountPaid: '',
-//     remarks: '',
-//   });
-
-//   const [selectedFile, setSelectedFile] = useState(null);
-//   const [isDragging, setIsDragging] = useState(false);
-//   const [copiedField, setCopiedField] = useState(null);
-//   const [isSubmitting, setIsSubmitting] = useState(false);
-//   const [isSuccess, setIsSuccess] = useState(false);
-
-//   const handleChange = (e) => {
-//     const { name, value } = e.target;
-//     setFormData((prev) => ({ ...prev, [name]: value }));
-//   };
-
-//   const handleCopy = (text, field) => {
-//     navigator.clipboard.writeText(text);
-//     setCopiedField(field);
-//     setTimeout(() => setCopiedField(null), 2000);
-//   };
-
-//   const handleDragOver = (e) => {
-//     e.preventDefault();
-//     setIsDragging(true);
-//   };
-
-//   const handleDragLeave = () => setIsDragging(false);
-
-//   const handleDrop = (e) => {
-//     e.preventDefault();
-//     setIsDragging(false);
-
-//     if (e.dataTransfer.files?.[0]) {
-//       validateAndSetFile(e.dataTransfer.files[0]);
-//     }
-//   };
-
-//   const handleFileChange = (e) => {
-//     if (e.target.files?.[0]) {
-//       validateAndSetFile(e.target.files[0]);
-//     }
-//   };
-
-//   const validateAndSetFile = (file) => {
-//     const allowedTypes = [
-//       'image/jpeg',
-//       'image/png',
-//       'image/jpg',
-//       'application/pdf',
-//     ];
-
-//     if (!allowedTypes.includes(file.type)) {
-//       alert('Invalid file format. Please upload a PDF, PNG, or JPG file.');
-//       return;
-//     }
-
-//     if (file.size > 5 * 1024 * 1024) {
-//       alert('File size exceeds the 5MB limit.');
-//       return;
-//     }
-
-//     setSelectedFile(file);
-//   };
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-
-//     if (!selectedFile) {
-//       alert('Please attach your payment receipt or transaction screenshot.');
-//       return;
-//     }
-
-//     setIsSubmitting(true);
-
-//     setTimeout(() => {
-//       setIsSubmitting(false);
-//       setIsSuccess(true);
-//     }, 1200);
-//   };
-
-//   const inputClass =
-//     'w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-[#1F3589] focus:outline-none focus:ring-1 focus:ring-[#1F3589]';
-
-//   const labelClass =
-//     'block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5';
-
-//   return (
-//     <div className="relative isolate min-h-screen bg-[#F8F5EC] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-//       {/* Background Lighting Aura */}
-//       <div
-//         className="pointer-events-none absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-[#1F3589]/[0.05] blur-3xl opacity-70"
-//         aria-hidden="true"
-//       />
-
-//       <div
-//         className="pointer-events-none absolute -right-40 bottom-20 h-[400px] w-[400px] rounded-full bg-[#E5A82B]/[0.1] blur-3xl opacity-70"
-//         aria-hidden="true"
-//       />
-
-//       <div className="relative mx-auto max-w-3xl space-y-7">
-//         {/* Navigation */}
-//         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-//           <button
-//             type="button"
-//             onClick={() => navigate('/')}
-//             className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#1F3589] shadow-sm transition-all hover:border-[#1F3589] hover:bg-slate-50"
-//           >
-//             <ArrowLeft size={14} />
-//             Back to Bank Details
-//           </button>
-//         </div>
-
-//         {/* Section Heading */}
-//         <div className="text-center">
-//           <SectionHeading
-//             eyebrow="Payment Verification"
-//             title="Upload Bank Transfer Proof"
-//             subtitle="Please provide your transaction reference details and upload your remittance receipt below."
-//           />
-//         </div>
-
-//         {/* Bank Reference */}
-//         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-//           <div className="mb-3.5 flex items-center gap-2 text-[#1F3589]">
-//             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E5A82B]/20 text-[#855800]">
-//               <ShieldCheck size={16} />
-//             </div>
-
-//             <h3 className="font-serif text-xs font-bold uppercase tracking-wider">
-//               Remittance Account Reference
-//             </h3>
-//           </div>
-
-//           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-//             <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3">
-//               <div>
-//                 <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-//                   Account Number
-//                 </span>
-//                 <span className="font-mono text-[11px] font-bold text-[#1F3589]">
-//                   {bankInfo.accountNo}
-//                 </span>
-//               </div>
-
-//               <button
-//                 type="button"
-//                 onClick={() => handleCopy(bankInfo.accountNo, 'acc')}
-//                 className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 shadow-sm transition-colors hover:border-[#1F3589] hover:text-[#1F3589]"
-//                 title="Copy Account Number"
-//               >
-//                 {copiedField === 'acc' ? (
-//                   <Check size={12} className="text-emerald-600" />
-//                 ) : (
-//                   <Copy size={12} />
-//                 )}
-//               </button>
-//             </div>
-
-//             <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3">
-//               <div>
-//                 <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-//                   IFSC Code
-//                 </span>
-//                 <span className="font-mono text-[11px] font-bold text-[#1F3589]">
-//                   {bankInfo.ifscCode}
-//                 </span>
-//               </div>
-
-//               <button
-//                 type="button"
-//                 onClick={() => handleCopy(bankInfo.ifscCode, 'ifsc')}
-//                 className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 shadow-sm transition-colors hover:border-[#1F3589] hover:text-[#1F3589]"
-//                 title="Copy IFSC Code"
-//               >
-//                 {copiedField === 'ifsc' ? (
-//                   <Check size={12} className="text-emerald-600" />
-//                 ) : (
-//                   <Copy size={12} />
-//                 )}
-//               </button>
-//             </div>
-
-//             <div className="flex items-center rounded-lg border border-slate-100 bg-slate-50 p-3">
-//               <div>
-//                 <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-//                   Bank Name
-//                 </span>
-//                 <span className="text-[11px] font-bold text-slate-800">
-//                   Union Bank of India
-//                 </span>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* Main Content */}
-//         {isSuccess ? (
-//           /* Success Screen */
-//           <div className="rounded-xl border border-emerald-200 bg-white p-6 sm:p-8 text-center shadow-md">
-//             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-4 ring-emerald-50/50">
-//               <CheckCircle2 size={28} />
-//             </div>
-
-//             <h3
-//               className="font-serif text-xl font-bold text-[#1F3589]"
-//               style={{ fontFamily: 'var(--font-serif)' }}
-//             >
-//               Payment Proof Submitted Successfully
-//             </h3>
-
-//             <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-600">
-//               Thank you,{' '}
-//               <strong className="text-slate-800">{formData.fullName}</strong>.
-//               Your transaction record (
-//               <span className="font-mono font-semibold text-[#1F3589]">
-//                 UTR: {formData.utrNumber}
-//               </span>
-//               ) has been logged for review. An acknowledgment has been dispatched
-//               to{' '}
-//               <span className="font-medium text-slate-800">
-//                 {formData.email}
-//               </span>.
-//             </p>
-
-//             <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
-//               <button
-//                 type="button"
-//                 onClick={() => {
-//                   setIsSuccess(false);
-//                   setSelectedFile(null);
-//                 }}
-//                 className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 shadow-sm transition-colors hover:bg-slate-50"
-//               >
-//                 Submit Another Receipt
-//               </button>
-
-//               <button
-//                 type="button"
-//                 onClick={() => navigate('/bank-details')}
-//                 className="rounded-lg bg-[#1F3589] px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#101D4B]"
-//               >
-//                 Return to Bank Details
-//               </button>
-//             </div>
-//           </div>
-//         ) : (
-//           /* Submission Form */
-//           <form
-//             onSubmit={handleSubmit}
-//             className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm"
-//           >
-//             {/* Section 1: Delegate Information */}
-//             <div className="space-y-3.5">
-//               <div className="border-b border-slate-100 pb-2.5">
-//                 <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-//                   Step 1 of 3
-//                 </span>
-
-//                 <h3
-//                   className="font-serif text-base font-bold text-[#1F3589]"
-//                   style={{ fontFamily: 'var(--font-serif)' }}
-//                 >
-//                   Delegate & Registration Information
-//                 </h3>
-//               </div>
-
-//               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-//                 <div>
-//                   <label className={labelClass}>
-//                     Full Name <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="text"
-//                     name="fullName"
-//                     required
-//                     value={formData.fullName}
-//                     onChange={handleChange}
-//                     placeholder="Prof. / Dr. / Mr. / Ms."
-//                     className={inputClass}
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label className={labelClass}>
-//                     Email Address <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="email"
-//                     name="email"
-//                     required
-//                     value={formData.email}
-//                     onChange={handleChange}
-//                     placeholder="name@institution.edu"
-//                     className={inputClass}
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label className={labelClass}>
-//                     Phone / WhatsApp Number <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="tel"
-//                     name="phone"
-//                     required
-//                     value={formData.phone}
-//                     onChange={handleChange}
-//                     placeholder="+91 98765 43210"
-//                     className={inputClass}
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label className={labelClass}>
-//                     Registration Category <span className="text-red-500">*</span>
-//                   </label>
-//                   <select
-//                     name="category"
-//                     value={formData.category}
-//                     onChange={handleChange}
-//                     className={inputClass}
-//                   >
-//                     <option value="Author (Academic)">Author (Academic / Faculty)</option>
-//                     <option value="Author (Industry)">Author (Industry Representative)</option>
-//                     <option value="Research Scholar / Student">Research Scholar / Student</option>
-//                     <option value="Attendee / Co-Author">Attendee / Co-Author Only</option>
-//                   </select>
-//                 </div>
-//               </div>
-//             </div>
-
-//             {/* Section 2: Transaction Details */}
-//             <div className="space-y-3.5 pt-1">
-//               <div className="border-b border-slate-100 pb-2.5">
-//                 <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-//                   Step 2 of 3
-//                 </span>
-
-//                 <h3
-//                   className="font-serif text-base font-bold text-[#1F3589]"
-//                   style={{ fontFamily: 'var(--font-serif)' }}
-//                 >
-//                   Transaction Details
-//                 </h3>
-//               </div>
-
-//               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-//                 <div>
-//                   <label className={labelClass}>
-//                     UTR / Ref No. <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="text"
-//                     name="utrNumber"
-//                     required
-//                     value={formData.utrNumber}
-//                     onChange={handleChange}
-//                     placeholder="e.g. UIN123456789"
-//                     className={`${inputClass} font-mono`}
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label className={labelClass}>
-//                     Payment Date <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="date"
-//                     name="paymentDate"
-//                     required
-//                     value={formData.paymentDate}
-//                     onChange={handleChange}
-//                     className={inputClass}
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label className={labelClass}>
-//                     Amount Paid <span className="text-red-500">*</span>
-//                   </label>
-//                   <input
-//                     type="text"
-//                     name="amountPaid"
-//                     required
-//                     value={formData.amountPaid}
-//                     onChange={handleChange}
-//                     placeholder="e.g. ₹5,900"
-//                     className={inputClass}
-//                   />
-//                 </div>
-//               </div>
-//             </div>
-
-//             {/* Section 3: File Upload */}
-//             <div className="space-y-3.5 pt-1">
-//               <div className="border-b border-slate-100 pb-2.5">
-//                 <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-//                   Step 3 of 3
-//                 </span>
-
-//                 <h3
-//                   className="font-serif text-base font-bold text-[#1F3589]"
-//                   style={{ fontFamily: 'var(--font-serif)' }}
-//                 >
-//                   Upload Transaction Proof
-//                 </h3>
-//               </div>
-
-//               <div
-//                 onDragOver={handleDragOver}
-//                 onDragLeave={handleDragLeave}
-//                 onDrop={handleDrop}
-//                 onClick={() => fileInputRef.current?.click()}
-//                 className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-all ${
-//                   isDragging
-//                     ? 'border-[#1F3589] bg-[#FEF7E6]'
-//                     : selectedFile
-//                     ? 'border-emerald-400 bg-emerald-50/40'
-//                     : 'border-slate-200 bg-slate-50/60 hover:border-[#1F3589] hover:bg-slate-50'
-//                 }`}
-//               >
-//                 <input
-//                   ref={fileInputRef}
-//                   type="file"
-//                   accept=".pdf,.png,.jpg,.jpeg"
-//                   onChange={handleFileChange}
-//                   className="hidden"
-//                 />
-
-//                 {selectedFile ? (
-//                   <div className="flex items-center gap-3 text-emerald-900">
-//                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
-//                       <FileText size={20} />
-//                     </div>
-
-//                     <div className="text-left">
-//                       <p className="text-xs font-bold">{selectedFile.name}</p>
-//                       <p className="text-[11px] text-slate-500">
-//                         {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Ready for upload
-//                       </p>
-//                     </div>
-
-//                     <button
-//                       type="button"
-//                       onClick={(e) => {
-//                         e.stopPropagation();
-//                         setSelectedFile(null);
-//                       }}
-//                       className="ml-2 rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
-//                     >
-//                       <X size={14} />
-//                     </button>
-//                   </div>
-//                 ) : (
-//                   <>
-//                     <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1F3589]/10 text-[#1F3589]">
-//                       <Upload size={22} />
-//                     </div>
-
-//                     <p className="text-xs font-bold text-slate-800">
-//                       Click to browse or drag and drop your receipt
-//                     </p>
-
-//                     <p className="mt-1 text-[11px] font-medium text-slate-500">
-//                       Accepted formats: PDF, PNG, JPG (Maximum file size: 5MB)
-//                     </p>
-//                   </>
-//                 )}
-//               </div>
-//             </div>
-
-//             {/* Form Actions */}
-//             <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
-//               <div className="flex items-center gap-2 text-[11px] text-slate-500">
-//                 <AlertCircle size={13} className="shrink-0 text-[#855800]" />
-//                 <span>Verification typically requires 24–48 business hours.</span>
-//               </div>
-
-//               <button
-//                 type="submit"
-//                 disabled={isSubmitting}
-//                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1F3589] px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#101D4B] hover:shadow-md disabled:bg-slate-400 sm:w-auto"
-//               >
-//                 {isSubmitting ? 'Uploading Record...' : 'Submit Payment Proof'}
-//               </button>
-//             </div>
-//           </form>
-//         )}
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default UploadPaymentProof;
-
-
-
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -539,26 +11,37 @@ import {
   X,
   Copy,
   Check,
+  Building2,
+  CreditCard,
+  Hash,
+  MapPin,
 } from 'lucide-react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 
 const bankInfo = {
+  accountName:
+    'SIES COLLEGE OF MANAGEMENT STUDIES / V SHANKAR / VISWANATHAN S.',
+  bankName: 'Union Bank of India',
   accountNo: '520101005664868',
   ifscCode: 'UBIN0905721',
+  branch: 'Nerul, Navi Mumbai',
 };
 
 export function UploadPaymentProof() {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  // Scroll to the top whenever this page opens
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
+
+  // Get today's date in local YYYY-MM-DD format
+  const today = new Date();
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -566,7 +49,7 @@ export function UploadPaymentProof() {
     phone: '',
     category: 'Author (Academic)',
     utrNumber: '',
-    paymentDate: '',
+    paymentDate: todayDate,
     amountPaid: '',
     remarks: '',
   });
@@ -579,68 +62,103 @@ export function UploadPaymentProof() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  const handleCopy = (text, field) => {
-    navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = () => setIsDragging(false);
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-
-    if (e.dataTransfer.files?.[0]) {
-      validateAndSetFile(e.dataTransfer.files[0]);
+  const handleCopy = async (text, field) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2000);
+    } catch {
+      alert('Unable to copy. Please copy the details manually.');
     }
   };
 
-  const handleFileChange = (e) => {
-    if (e.target.files?.[0]) {
-      validateAndSetFile(e.target.files[0]);
-    }
-  };
+  const validateFile = (file) => {
+    if (!file) return;
 
-  const validateAndSetFile = (file) => {
     const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/jpg',
       'application/pdf',
+      'image/png',
+      'image/jpeg',
     ];
 
     if (!allowedTypes.includes(file.type)) {
-      alert('Invalid file format. Please upload a PDF, PNG, or JPG file.');
+      alert('Please upload a PDF, PNG, or JPG file.');
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      alert('File size exceeds the 5MB limit.');
+      alert('File size must be less than 5MB.');
       return;
     }
 
     setSelectedFile(file);
   };
 
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    validateFile(file);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+
+    const file = e.dataTransfer.files?.[0];
+    validateFile(file);
+  };
+
+  const removeFile = () => {
+    setSelectedFile(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const resetForm = () => {
+    setFormData({
+      fullName: '',
+      email: '',
+      phone: '',
+      category: 'Author (Academic)',
+      utrNumber: '',
+      paymentDate: todayDate,
+      amountPaid: '',
+      remarks: '',
+    });
+
+    setSelectedFile(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+
+    setIsSuccess(false);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!selectedFile) {
-      alert('Please attach your payment receipt or transaction screenshot.');
+      alert('Please upload your payment proof.');
+      return;
+    }
+
+    if (formData.paymentDate !== todayDate) {
+      alert("Payment date must be today's date.");
       return;
     }
 
     setIsSubmitting(true);
 
+    // Demo submission only. Connect a backend/API for actual storage.
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
@@ -648,346 +166,387 @@ export function UploadPaymentProof() {
   };
 
   const inputClass =
-    'w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-[#1F3589] focus:outline-none focus:ring-1 focus:ring-[#1F3589]';
+    'w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-[#1F3589] focus:ring-2 focus:ring-[#1F3589]/10';
 
   const labelClass =
-    'block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5';
+    'mb-1.5 block text-xs font-semibold text-gray-700';
+
+  const bankDetails = [
+    {
+      label: 'Account Name',
+      value: bankInfo.accountName,
+      icon: Building2,
+      copy: true,
+    },
+    {
+      label: 'Bank Name',
+      value: bankInfo.bankName,
+      icon: CreditCard,
+    },
+    {
+      label: 'Account Number',
+      value: bankInfo.accountNo,
+      icon: Hash,
+      copy: true,
+    },
+    {
+      label: 'IFSC Code',
+      value: bankInfo.ifscCode,
+      icon: FileText,
+      copy: true,
+    },
+    {
+      label: 'Branch',
+      value: bankInfo.branch,
+      icon: MapPin,
+    },
+  ];
 
   return (
-    <div className="relative isolate min-h-screen bg-[#F8F5EC] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      {/* Background Lighting Aura */}
-      <div
-        className="pointer-events-none absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-[#1F3589]/[0.05] blur-3xl opacity-70"
-        aria-hidden="true"
-      />
+    <div className="min-h-screen bg-[#F8F5EC] px-4 py-5 sm:px-6 sm:py-6">
+      <div className="mx-auto max-w-6xl">
 
-      <div
-        className="pointer-events-none absolute -right-40 bottom-20 h-[400px] w-[400px] rounded-full bg-[#E5A82B]/[0.1] blur-3xl opacity-70"
-        aria-hidden="true"
-      />
+        {/* Back Navigation */}
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-[#1F3589] transition hover:gap-3"
+        >
+          <ArrowLeft size={17} />
+          Back to Home
+        </button>
 
-      <div className="relative mx-auto max-w-3xl space-y-7">
-        {/* Navigation */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#1F3589] shadow-sm transition-all hover:border-[#1F3589] hover:bg-slate-50"
-          >
-            <ArrowLeft size={14} />
-            Back to Bank Details
-          </button>
-        </div>
-
-        {/* Section Heading */}
-        <div className="text-center">
+        {/* Page Heading */}
+        <div className="mb-5">
           <SectionHeading
             eyebrow="Payment Verification"
             title="Upload Bank Transfer Proof"
-            subtitle="Please provide your transaction reference details and upload your remittance receipt below."
+            subtitle="Complete your payment and submit your transaction details for verification."
           />
         </div>
 
-        {/* Bank Reference */}
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-3.5 flex items-center gap-2 text-[#1F3589]">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E5A82B]/20 text-[#855800]">
-              <ShieldCheck size={16} />
-            </div>
-
-            <h3 className="font-serif text-xs font-bold uppercase tracking-wider">
-              Remittance Account Reference
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <div>
-                <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                  Account Number
-                </span>
-                <span className="font-mono text-[11px] font-bold text-[#1F3589]">
-                  {bankInfo.accountNo}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleCopy(bankInfo.accountNo, 'acc')}
-                className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 shadow-sm transition-colors hover:border-[#1F3589] hover:text-[#1F3589]"
-                title="Copy Account Number"
-              >
-                {copiedField === 'acc' ? (
-                  <Check size={12} className="text-emerald-600" />
-                ) : (
-                  <Copy size={12} />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <div>
-                <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                  IFSC Code
-                </span>
-                <span className="font-mono text-[11px] font-bold text-[#1F3589]">
-                  {bankInfo.ifscCode}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleCopy(bankInfo.ifscCode, 'ifsc')}
-                className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 shadow-sm transition-colors hover:border-[#1F3589] hover:text-[#1F3589]"
-                title="Copy IFSC Code"
-              >
-                {copiedField === 'ifsc' ? (
-                  <Check size={12} className="text-emerald-600" />
-                ) : (
-                  <Copy size={12} />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center rounded-lg border border-slate-100 bg-slate-50 p-3">
-              <div>
-                <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                  Bank Name
-                </span>
-                <span className="text-[11px] font-bold text-slate-800">
-                  Union Bank of India
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Content */}
         {isSuccess ? (
           /* Success Screen */
-          <div className="rounded-xl border border-emerald-200 bg-white p-6 text-center shadow-md sm:p-8">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-4 ring-emerald-50/50">
-              <CheckCircle2 size={28} />
+          <div className="mx-auto max-w-2xl rounded-2xl border border-green-100 bg-white p-7 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-50">
+              <CheckCircle2 size={32} className="text-green-600" />
             </div>
 
-            <h3
-              className="font-serif text-xl font-bold text-[#1F3589]"
-              style={{ fontFamily: 'var(--font-serif)' }}
-            >
-              Payment Proof Submitted Successfully
-            </h3>
+            <h2 className="text-xl font-bold text-gray-900">
+              Submission Demo Completed!
+            </h2>
 
-            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-600">
-              Thank you,{' '}
-              <strong className="text-slate-800">{formData.fullName}</strong>.
-              Your transaction record (
-              <span className="font-mono font-semibold text-[#1F3589]">
-                UTR: {formData.utrNumber}
-              </span>
-              ) has been logged for review. An acknowledgment has been dispatched
-              to{' '}
-              <span className="font-medium text-slate-800">
-                {formData.email}
-              </span>.
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">
+              Your form passed the client-side checks. This is a demo
+              confirmation; your payment details and receipt have not
+              been saved or sent for verification.
             </p>
 
-            <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <button
                 type="button"
-                onClick={() => {
-                  setIsSuccess(false);
-                  setSelectedFile(null);
-                }}
-                className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 shadow-sm transition-colors hover:bg-slate-50"
+                onClick={resetForm}
+                className="rounded-lg bg-[#1F3589] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#172967]"
               >
                 Submit Another Receipt
               </button>
 
               <button
                 type="button"
-                onClick={() => navigate('/bank-details')}
-                className="rounded-lg bg-[#1F3589] px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#101D4B]"
+                onClick={() => navigate('/')}
+                className="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
               >
-                Return to Bank Details
+                Return to Home
               </button>
             </div>
           </div>
         ) : (
-          /* Submission Form */
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
-          >
-            {/* Section 1: Delegate Information */}
-            <div className="space-y-3.5">
-              <div className="border-b border-slate-100 pb-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-                  Step 1 of 3
-                </span>
+          /* Two Column Layout */
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[0.85fr_1.5fr]">
 
-                <h3
-                  className="font-serif text-base font-bold text-[#1F3589]"
-                  style={{ fontFamily: 'var(--font-serif)' }}
-                >
-                  Delegate & Registration Information
-                </h3>
-              </div>
+            {/* LEFT SIDE - BANK DETAILS */}
+            <aside className="lg:sticky lg:top-5">
+              <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className={labelClass}>
-                    Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    required
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    placeholder="Prof. / Dr. / Mr. / Ms."
-                    className={inputClass}
-                  />
+                {/* Bank Header */}
+                <div className="bg-[#1F3589] px-5 py-4 text-white">
+                  <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-white/15">
+                    <Building2 size={20} />
+                  </div>
+
+                  <h2 className="text-lg font-bold">
+                    Bank Account Details
+                  </h2>
+
+                  <p className="mt-1 text-xs text-white/75">
+                    Transfer your registration fee to this account.
+                  </p>
                 </div>
 
-                <div>
-                  <label className={labelClass}>
-                    Email Address <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="name@institution.edu"
-                    className={inputClass}
-                  />
-                </div>
+                {/* Bank Information */}
+                <div className="space-y-2.5 p-4">
+                  {bankDetails.map((item) => {
+                    const Icon = item.icon;
+                    const isCopied = copiedField === item.label;
 
-                <div>
-                  <label className={labelClass}>
-                    Phone / WhatsApp Number <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="+91 98765 43210"
-                    className={inputClass}
-                  />
-                </div>
+                    return (
+                      <div
+                        key={item.label}
+                        className="rounded-lg border border-gray-100 bg-[#FAFAF8] p-3 transition hover:border-[#E5A82B]/60"
+                      >
+                        <div className="mb-1.5 flex items-center gap-2 text-gray-500">
+                          <Icon size={14} />
+                          <span className="text-[10px] font-semibold uppercase tracking-wider">
+                            {item.label}
+                          </span>
+                        </div>
 
-                <div>
-                  <label className={labelClass}>
-                    Registration Category <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    name="category"
-                    value={formData.category}
-                    onChange={handleChange}
-                    className={inputClass}
-                  >
-                    <option value="Author (Academic)">Author (Academic / Faculty)</option>
-                    <option value="Author (Industry)">Author (Industry Representative)</option>
-                    <option value="Research Scholar / Student">Research Scholar / Student</option>
-                    <option value="Attendee / Co-Author">Attendee / Co-Author Only</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="break-words text-xs font-bold leading-relaxed text-gray-800">
+                            {item.value}
+                          </p>
 
-            {/* Section 2: Transaction Details */}
-            <div className="space-y-3.5 pt-1">
-              <div className="border-b border-slate-100 pb-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-                  Step 2 of 3
-                </span>
+                          {item.copy && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCopy(item.value, item.label)
+                              }
+                              className="shrink-0 rounded-md p-1.5 text-[#1F3589] transition hover:bg-[#1F3589]/10"
+                              title={`Copy ${item.label}`}
+                            >
+                              {isCopied ? (
+                                <Check
+                                  size={15}
+                                  className="text-green-600"
+                                />
+                              ) : (
+                                <Copy size={15} />
+                              )}
+                            </button>
+                          )}
+                        </div>
 
-                <h3
-                  className="font-serif text-base font-bold text-[#1F3589]"
-                  style={{ fontFamily: 'var(--font-serif)' }}
-                >
-                  Transaction Details
-                </h3>
-              </div>
+                        {isCopied && (
+                          <p className="mt-1 text-[10px] font-medium text-green-600">
+                            Copied successfully!
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div>
-                  <label className={labelClass}>
-                    UTR / Ref No. <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="utrNumber"
-                    required
-                    value={formData.utrNumber}
-                    onChange={handleChange}
-                    placeholder="e.g. UIN123456789"
-                    className={`${inputClass} font-mono`}
-                  />
-                </div>
+                  {/* Payment Instructions */}
+                  <div className="rounded-lg border border-[#E5A82B]/30 bg-[#FFF9E9] p-3">
+                    <div className="mb-2 flex items-center gap-2 text-[#A8750B]">
+                      <AlertCircle size={16} />
+                      <h3 className="text-xs font-bold">
+                        Important Instructions
+                      </h3>
+                    </div>
 
-                <div>
-                  <label className={labelClass}>
-                    Payment Date <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="date"
-                    name="paymentDate"
-                    required
-                    value={formData.paymentDate}
-                    onChange={handleChange}
-                    className={inputClass}
-                  />
-                </div>
+                    <ul className="space-y-1.5 text-[11px] leading-relaxed text-gray-600">
+                      <li>• Verify bank details before payment.</li>
+                      <li>• Keep your UTR / Transaction ID handy.</li>
+                      <li>• Upload a clear payment receipt.</li>
+                      <li>• Accepted formats: PDF, PNG, JPG.</li>
+                      <li>• Maximum file size: 5MB.</li>
+                    </ul>
+                  </div>
 
-                <div>
-                  <label className={labelClass}>
-                    Amount Paid <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="amountPaid"
-                    required
-                    value={formData.amountPaid}
-                    onChange={handleChange}
-                    placeholder="e.g. ₹5,900"
-                    className={inputClass}
-                  />
+                  {/* Security Note */}
+                  <div className="flex items-center gap-2 rounded-lg bg-green-50 p-2.5 text-[11px] font-medium text-green-700">
+                    <ShieldCheck size={15} />
+                    Verify your payment details carefully.
+                  </div>
                 </div>
               </div>
-            </div>
+            </aside>
 
-            {/* Section 3: File Upload */}
-            <div className="space-y-3.5 pt-1">
-              <div className="border-b border-slate-100 pb-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#855800]">
-                  Step 3 of 3
-                </span>
+            {/* RIGHT SIDE - PAYMENT FORM */}
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+            >
 
-                <h3
-                  className="font-serif text-base font-bold text-[#1F3589]"
-                  style={{ fontFamily: 'var(--font-serif)' }}
-                >
-                  Upload Transaction Proof
-                </h3>
-              </div>
+              {/* Step 1 - Delegate Information */}
+              <section>
+                <div className="mb-3 flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1F3589] text-xs font-bold text-white">
+                    1
+                  </div>
 
-              <div
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-                className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-all ${
-                  isDragging
-                    ? 'border-[#1F3589] bg-[#FEF7E6]'
-                    : selectedFile
-                    ? 'border-emerald-400 bg-emerald-50/40'
-                    : 'border-slate-200 bg-slate-50/60 hover:border-[#1F3589] hover:bg-slate-50'
-                }`}
-              >
+                  <div>
+                    <h2 className="text-base font-bold text-gray-900">
+                      Delegate Information
+                    </h2>
+                    <p className="text-[11px] text-gray-500">
+                      Enter your registration details.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>
+                      Full Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="fullName"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      placeholder="Enter your full name"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Phone Number <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Enter phone number"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Registration Category
+                    </label>
+                    <select
+                      name="category"
+                      value={formData.category}
+                      onChange={handleChange}
+                      className={inputClass}
+                    >
+                      <option>Author (Academic)</option>
+                      <option>Research Scholar</option>
+                      <option>Student</option>
+                      <option>Industry Delegate</option>
+                      <option>Co-Author</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <div className="border-t border-gray-100" />
+
+              {/* Step 2 - Transaction Details */}
+              <section>
+                <div className="mb-3 flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1F3589] text-xs font-bold text-white">
+                    2
+                  </div>
+
+                  <div>
+                    <h2 className="text-base font-bold text-gray-900">
+                      Transaction Details
+                    </h2>
+                    <p className="text-[11px] text-gray-500">
+                      Provide your bank transfer information.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>
+                      UTR / Transaction ID{' '}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="utrNumber"
+                      value={formData.utrNumber}
+                      onChange={handleChange}
+                      placeholder="Enter UTR / Transaction ID"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Payment Date{' '}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      name="paymentDate"
+                      value={formData.paymentDate}
+                      onChange={handleChange}
+                      min={todayDate}
+                      max={todayDate}
+                      className={inputClass}
+                      required
+                    />
+                    <p className="mt-1 text-[10px] text-gray-400">
+                      Only today's date can be selected.
+                    </p>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className={labelClass}>
+                      Amount Paid (₹){' '}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      name="amountPaid"
+                      value={formData.amountPaid}
+                      onChange={handleChange}
+                      placeholder="Enter amount paid"
+                      min="1"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <div className="border-t border-gray-100" />
+
+              {/* Step 3 - Upload Payment Proof */}
+              <section>
+                <div className="mb-3 flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1F3589] text-xs font-bold text-white">
+                    3
+                  </div>
+
+                  <div>
+                    <h2 className="text-base font-bold text-gray-900">
+                      Upload Payment Proof
+                    </h2>
+                    <p className="text-[11px] text-gray-500">
+                      Upload your payment receipt or screenshot.
+                    </p>
+                  </div>
+                </div>
+
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -996,67 +555,116 @@ export function UploadPaymentProof() {
                   className="hidden"
                 />
 
-                {selectedFile ? (
-                  <div className="flex items-center gap-3 text-emerald-900">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
-                      <FileText size={20} />
+                {!selectedFile ? (
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDragging(true);
+                    }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={handleDrop}
+                    onClick={() => fileInputRef.current?.click()}
+                    className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition ${
+                      isDragging
+                        ? 'border-[#1F3589] bg-[#1F3589]/5'
+                        : 'border-gray-200 bg-gray-50 hover:border-[#1F3589]/50 hover:bg-[#1F3589]/5'
+                    }`}
+                  >
+                    <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#1F3589]/10">
+                      <Upload size={20} className="text-[#1F3589]" />
                     </div>
 
-                    <div className="text-left">
-                      <p className="text-xs font-bold">{selectedFile.name}</p>
-                      <p className="text-[11px] text-slate-500">
-                        {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Ready for upload
-                      </p>
+                    <p className="text-xs font-semibold text-gray-800">
+                      Click to upload or drag and drop
+                    </p>
+
+                    <p className="mt-1 text-[11px] text-gray-500">
+                      PDF, PNG or JPG (Maximum 5MB)
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-green-200 bg-green-50 p-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <FileText
+                        size={20}
+                        className="shrink-0 text-green-600"
+                      />
+
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-gray-800">
+                          {selectedFile.name}
+                        </p>
+                        <p className="text-[10px] text-gray-500">
+                          {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
+                      </div>
                     </div>
 
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedFile(null);
-                        if (fileInputRef.current) {
-                          fileInputRef.current.value = '';
-                        }
-                      }}
-                      className="ml-2 rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                      onClick={removeFile}
+                      className="rounded-lg p-1.5 text-red-500 transition hover:bg-red-50"
+                      title="Remove file"
                     >
-                      <X size={14} />
+                      <X size={17} />
                     </button>
                   </div>
-                ) : (
-                  <>
-                    <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1F3589]/10 text-[#1F3589]">
-                      <Upload size={22} />
-                    </div>
-
-                    <p className="text-xs font-bold text-slate-800">
-                      Click to browse or drag and drop your receipt
-                    </p>
-
-                    <p className="mt-1 text-[11px] font-medium text-slate-500">
-                      Accepted formats: PDF, PNG, JPG (Maximum file size: 5MB)
-                    </p>
-                  </>
                 )}
-              </div>
-            </div>
+              </section>
 
-            {/* Form Actions */}
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
-              <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                <AlertCircle size={13} className="shrink-0 text-[#855800]" />
-                <span>Verification typically requires 24–48 business hours.</span>
+              {/* Additional Remarks */}
+              <section>
+                <label className={labelClass}>
+                  Additional Remarks (Optional)
+                </label>
+
+                <textarea
+                  name="remarks"
+                  value={formData.remarks}
+                  onChange={handleChange}
+                  rows={2}
+                  placeholder="Any additional information..."
+                  className={inputClass}
+                />
+              </section>
+
+              {/* Notice */}
+              <div className="flex gap-2.5 rounded-lg border border-blue-100 bg-blue-50 p-3">
+                <ShieldCheck
+                  size={17}
+                  className="mt-0.5 shrink-0 text-[#1F3589]"
+                />
+
+                <p className="text-[11px] leading-relaxed text-gray-600">
+                  Ensure that the transaction details match your
+                  payment receipt before submitting the form.
+                </p>
               </div>
 
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1F3589] px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#101D4B] hover:shadow-md disabled:bg-slate-400 sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1F3589] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#172967] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? 'Uploading Record...' : 'Submit Payment Proof'}
+                {isSubmitting ? (
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    <Upload size={17} />
+                    Submit Payment Proof
+                  </>
+                )}
               </button>
-            </div>
-          </form>
+
+              <p className="text-center text-[10px] text-gray-400">
+                Actual submission requires a connected backend.
+              </p>
+            </form>
+          </div>
         )}
       </div>
     </div>

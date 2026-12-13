@@ -4,7 +4,7 @@ export const conference = {
   
   acronym: 'IC-BD 2027',
   fullName:
-  'International Conference on Beyond Digital: Building Adaptive, Intelligent and Sustainable Organizations',
+  'International Research Conference on Beyond Digital: Building Adaptive, Intelligent and Sustainable Organizations',
   year: 2027,
   edition: '3rd',
 
@@ -28,14 +28,12 @@ export const conference = {
   // brochureUrl: '/brochure.pdf',
   // registrationUrl: 'https://ic-nbits.in/register',
   // existingSiteUrl: 'https://ic-nbits.in/',
-
-  
+ 
   contact: {
     emails: [
-      'icbd2027@siescoms.edu',
-      'conference@siescoms.edu',
+      'comsirc@sies.edu.in'
     ],
-    phones: ['+91-22-2770 2874', '+91-22-2770 2875'],
+    phones: ['+91 9820559754', '+91 70201 38282'],
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.6895!2d73.0168!3d19.0413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c3b9b1b1b1b1%3A0x1!2sSIESCOMS%2C+Nerul%2C+Navi+Mumbai!5e0!3m2!1sen!2sin!4v1234567890',
   },
