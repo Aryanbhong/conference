@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const bankInfo = {
   accountName:
     'SIES COLLEGE OF MANAGEMENT STUDIES / V SHANKAR / VISWANATHAN S.',
@@ -59,9 +61,15 @@ export function UploadPaymentProof() {
   const [copiedField, setCopiedField] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [submittedData, setSubmittedData] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    if (errorMessage) {
+      setErrorMessage('');
+    }
 
     setFormData((prev) => ({
       ...prev,
@@ -89,15 +97,16 @@ export function UploadPaymentProof() {
     ];
 
     if (!allowedTypes.includes(file.type)) {
-      alert('Please upload a PDF, PNG, or JPG file.');
+      setErrorMessage('Please upload a PDF, PNG, or JPG file.');
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      alert('File size must be less than 5MB.');
+      setErrorMessage('File size must be less than 5MB.');
       return;
     }
 
+    setErrorMessage('');
     setSelectedFile(file);
   };
 
@@ -140,29 +149,61 @@ export function UploadPaymentProof() {
       fileInputRef.current.value = '';
     }
 
+    setErrorMessage('');
+    setSubmittedData(null);
     setIsSuccess(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage('');
 
     if (!selectedFile) {
-      alert('Please upload your payment proof.');
+      setErrorMessage('Please upload your payment proof.');
       return;
     }
 
     if (formData.paymentDate !== todayDate) {
-      alert("Payment date must be today's date.");
+      setErrorMessage("Payment date must be today's date.");
       return;
     }
 
     setIsSubmitting(true);
 
-    // Demo submission only. Connect a backend/API for actual storage.
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const payload = new FormData();
+      payload.append('fullName', formData.fullName);
+      payload.append('email', formData.email);
+      payload.append('phone', formData.phone);
+      payload.append('category', formData.category);
+      payload.append('utrNumber', formData.utrNumber);
+      payload.append('paymentDate', formData.paymentDate);
+      payload.append('amountPaid', formData.amountPaid);
+      payload.append('remarks', formData.remarks);
+      payload.append('proofFile', selectedFile);
+
+      const response = await fetch(`${API_URL}/api/proof-submissions`, {
+        method: 'POST',
+        body: payload,
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.message || 'Failed to submit payment proof. Please try again.'
+        );
+      }
+
+      setSubmittedData(result.data);
       setIsSuccess(true);
-    }, 1200);
+    } catch (error) {
+      setErrorMessage(
+        error.message || 'Unable to connect to the server. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClass =
@@ -233,13 +274,19 @@ export function UploadPaymentProof() {
             </div>
 
             <h2 className="text-xl font-bold text-gray-900">
-              Submission Demo Completed!
+              Payment Proof Submitted!
             </h2>
 
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">
-              Your form passed the client-side checks. This is a demo
-              confirmation; your payment details and receipt have not
-              been saved or sent for verification.
+              Your payment details and receipt have been saved and are
+              currently{' '}
+              <span className="font-semibold text-[#1F3589]">
+                {submittedData?.status || 'pending'}
+              </span>{' '}
+              verification.
+              {submittedData?.utrNumber
+                ? ` Reference UTR: ${submittedData.utrNumber}.`
+                : ''}
             </p>
 
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -641,6 +688,17 @@ export function UploadPaymentProof() {
                 </p>
               </div>
 
+              {/* Error Message */}
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700"
+                >
+                  <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
               {/* Submit Button */}
               <button
                 type="submit"
@@ -659,10 +717,6 @@ export function UploadPaymentProof() {
                   </>
                 )}
               </button>
-
-              <p className="text-center text-[10px] text-gray-400">
-                Actual submission requires a connected backend.
-              </p>
             </form>
           </div>
         )}
