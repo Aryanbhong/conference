@@ -27,7 +27,7 @@ app.use(
 const allowedOrigins = [
   'https://icbd.vercel.app',
   'http://localhost:5173',
-  'https://conference-nu-rosy.vercel.app/',
+  'https://conference-fikbr6tkq-aryans-projects-be295f19.vercel.app',
 ];
 
 app.use(
