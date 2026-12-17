@@ -32,25 +32,13 @@ const authorGuidelineItems = [
     ),
   },
   {
-    id: "ag3",
-    title: "Abstract Submission",
-    content: (
-      <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--color-text-body)]">
-        <li>Submit the abstract separately before the full paper deadline.</li>
-        <li>Include: research objectives, methodology, expected/actual findings, and implications.</li>
-        <li>Abstract acceptance does not guarantee full-paper acceptance.</li>
-      </ul>
-    ),
-  },
-  {
     id: "ag4",
     title: "Review Process",
     content: (
       <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--color-text-body)]">
-        <li>All submissions undergo double-blind peer review.</li>
-        <li>Authors should remove all identifying information before submission.</li>
-        <li>Reviewers assess: originality, relevance, methodology, clarity, and contribution.</li>
-        <li>Acceptance decisions are final and communicated by email.</li>
+        <li>Each submission will undergo a peer review process.</li>
+        <li>Decisions may include acceptance, acceptance with revisions, or rejection.</li>
+        <li>The decision of the technical committee is final and binding.</li>
       </ul>
     ),
   },
@@ -60,7 +48,7 @@ const authorGuidelineItems = [
 function CmtAcknowledgement() {
   return (
     <div className="mt-6 rounded-xl border border-[#1F3589]/10 bg-[#1F3589]/[0.04] p-4 sm:p-5">
-      <p className="text-sm leading-7 text-[#1F3589]">
+      <p className="text-sm leading-7 text-[#010b34]">
         The Microsoft CMT service was used for managing the peer-reviewing
         process for this conference. This service was provided for free by
         Microsoft and they bore all expenses, including costs for Azure cloud
@@ -234,10 +222,10 @@ function SubmissionInstructions() {
   const submissionItems = [
     {
       number: "01",
-      title: "CMT Submission Portal",
+      title: "CMT Link",
       description:
         "The submission link for the conference will be available shortly. Authors can access the portal once it is announced.",
-      badge: "Coming Soon",
+      badge: "Will be Coming Soon",
     },
     {
       number: "02",

@@ -302,7 +302,7 @@ export function Hero() {
 
         {/* Microsoft CMT Acknowledgement */}
         <div className="mt-5 w-full rounded-lg border border-[#1F3589]/10 bg-white/40 px-4 py-2.5 sm:px-6">
-          <p className="text-center text-[10px] leading-5 text-[#1F3589] sm:text-xs">
+          <p className="text-center text-[10px] leading-5 text-[#031351] sm:text-xs">
             The Microsoft CMT service was used for managing the peer-reviewing process for this conference.
             This service was provided free of charge by Microsoft, covering Azure cloud services, software development and support.
           </p>

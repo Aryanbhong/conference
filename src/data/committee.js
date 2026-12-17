@@ -7,7 +7,7 @@ export const organisingCommittee = {
       id: 'c1',
       name: 'Dr. Madhavi Dhole',
       role: 'Conference Chair',
-      photo: '/committee/Dr. Madhavi Dhole.jpg',
+      photo: '/committee/Madhavi Dhole.jpg',
     },
   ],
 
@@ -41,7 +41,7 @@ export const organisingCommittee = {
       id: 'm2',
       name: 'Dr. Abhishek Deokule',
       role: 'Member',
-      photo: '/committee/Abhishek Deokule.png',
+      photo: '/committee/AbhishekDeokule.png',
     },
     {
       id: 'm3',
@@ -77,7 +77,7 @@ export const organisingCommittee = {
       id: 'm8',
       name: 'Dr. Aditya Sontakke',
       role: 'Member',
-      photo: '/committee/Aditya sontakke.jpg',
+      photo: '/committee/Aditya Sontakke.png',
     },
     {
       id: 'm9',

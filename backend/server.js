@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const path = require('path');
@@ -9,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 const heroRoutes = require('./routes/heroRoutes');
 const proofRoutes = require('./routes/proofRoutes');
+const registrationRoutes = require('./routes/registrationRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -21,11 +23,11 @@ app.use(
   })
 );
 
-// Restrict CORS strictly to configured frontend URL(s)
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// CORS configuration - Hardcoded frontend URLs
+const allowedOrigins = [
+  'https://icbd.vercel.app',
+  'http://localhost:5173',
+];
 
 app.use(
   cors({
@@ -33,16 +35,18 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
+
       return callback(new Error('Not allowed by CORS'));
     },
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
   })
 );
 
 // Rate limiting for all /api routes
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
@@ -76,16 +80,19 @@ app.get('/api/health', (_req, res) => {
 // Routes
 app.use('/api/hero-submissions', heroRoutes);
 app.use('/api/proof-submissions', proofRoutes);
+app.use('/api/registrations', registrationRoutes);
 
 // Error handling
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+// Start server
 const startServer = async () => {
   try {
     await connectDB();
+
     app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error.message);
